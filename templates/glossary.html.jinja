@@ -1,0 +1,115 @@
+<!-- GENERATED FILE — edit templates/glossary.html.jinja, then rerun scripts/generate_pages.py -->
+{% from "_nav.html.jinja" import render_nav %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary — 環島 Cycling Around Taiwan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <meta name="description" content="Chinese place names and cycling vocabulary from the ride, with pinyin and English.">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#00111f">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1 class="huandao"><a href="index.html"><span lang="zh-Hant">環島</span> <span>Cycling Around Taiwan</span></a></h1>
+  </header>
+
+  {{ render_nav('glossary', day_numerals) }}
+
+  <main id="main">
+
+    <div class="day-title">
+      <p class="day-title__label">Glossary</p>
+      <h2 class="day-title__route">Place Names &amp; Cycling Vocabulary</h2>
+    </div>
+
+    <p>The Chinese place names and a few recurring words from the trip, with pinyin for pronunciation.</p>
+
+    <section>
+      <h3>Places along the route</h3>
+      <table class="glossary-table">
+        <caption class="visually-hidden">The nine stops on the Huandao route</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chinese</th>
+            <th scope="col">Pinyin</th>
+            <th scope="col">English</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for place in places %}
+          <tr>
+            <td lang="zh-Hant">{{ place.zh }}</td>
+            <td class="pinyin">{{ place.pinyin }}</td>
+            <td>{{ place.en }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>Words to know</h3>
+      <table class="glossary-table">
+        <caption class="visually-hidden">Cycling and trip vocabulary</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chinese</th>
+            <th scope="col">Pinyin</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for word in vocabulary %}
+          <tr>
+            <td lang="zh-Hant">{{ word.zh }}</td>
+            <td class="pinyin">{{ word.pinyin }}</td>
+            <td>{{ word.en }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h3>Cyclist sayings</h3>
+      <p>Phrases you'll actually hear on a group ride in Taiwan.</p>
+      <table class="glossary-table">
+        <caption class="visually-hidden">Common sayings among touring cyclists in Taiwan</caption>
+        <thead>
+          <tr>
+            <th scope="col">Chinese</th>
+            <th scope="col">Pinyin</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for saying in sayings %}
+          <tr>
+            <td lang="zh-Hant">{{ saying.zh }}</td>
+            <td class="pinyin">{{ saying.pinyin }}</td>
+            <td>{{ saying.en }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</body>
+
+</html>

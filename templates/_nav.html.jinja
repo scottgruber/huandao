@@ -1,0 +1,22 @@
+{% macro render_nav(current, day_numerals) -%}
+<nav class="site-nav" aria-label="Site">
+  <ul role="list">
+   
+    {% for n in range(1, 10) -%}
+    <li>
+      <a href="day-{{ n }}.html"{% if current == 'day-' ~ n %} aria-current="page"{% endif %}>
+        <span lang="zh-Hant">{{ day_numerals[n] }}</span> Day {{ n }}
+      </a>
+    </li>
+    {% endfor -%}
+     <li>
+      <a href="story.html"{% if current == 'story' %} aria-current="page"{% endif %}>Story</a>
+    </li>
+    <li>
+      <a href="glossary.html"{% if current == 'glossary' %} aria-current="page"{% endif %}>Glossary</a>
+    </li>
+  </ul>
+
+ 
+</nav>
+{%- endmacro %}

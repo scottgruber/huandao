@@ -1,0 +1,82 @@
+[
+  {
+    "src": "assets/img/day-1/day-1-001-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-001-480w.jpg 480w, assets/img/day-1/day-1-001-960w.jpg 960w, assets/img/day-1/day-1-001-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Bikes lined up outside Songshan Station at the 0km start marker"
+  },
+  {
+    "src": "assets/img/day-1/day-1-002-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-002-480w.jpg 480w, assets/img/day-1/day-1-002-960w.jpg 960w, assets/img/day-1/day-1-002-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Full group photo at the 0km marker before rollout"
+  },
+  {
+    "src": "assets/img/day-1/day-1-003-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-003-480w.jpg 480w, assets/img/day-1/day-1-003-960w.jpg 960w, assets/img/day-1/day-1-003-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Riders strung out along a grassy path near the start"
+  },
+  {
+    "src": "assets/img/day-1/day-1-004-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-004-480w.jpg 480w, assets/img/day-1/day-1-004-960w.jpg 960w, assets/img/day-1/day-1-004-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A rider smiling behind a bandana, park path beneath a bridge"
+  },
+  {
+    "src": "assets/img/day-1/day-1-005-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-005-480w.jpg 480w, assets/img/day-1/day-1-005-960w.jpg 960w, assets/img/day-1/day-1-005-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "Two riders in matching jerseys riding side by side"
+  },
+  {
+    "src": "assets/img/day-1/day-1-006-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-006-480w.jpg 480w, assets/img/day-1/day-1-006-960w.jpg 960w, assets/img/day-1/day-1-006-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "The group riding through a small town with hills rising behind"
+  },
+  {
+    "src": "assets/img/day-1/day-1-007-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-007-480w.jpg 480w, assets/img/day-1/day-1-007-960w.jpg 960w, assets/img/day-1/day-1-007-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A rider giving a peace sign in a 'Time to Ride' jersey"
+  },
+  {
+    "src": "assets/img/day-1/day-1-008-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-008-480w.jpg 480w, assets/img/day-1/day-1-008-960w.jpg 960w, assets/img/day-1/day-1-008-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1067,
+    "alt": "A giant woven whale sculpture hanging inside Songshan Station"
+  },
+  {
+    "src": "assets/img/day-1/day-1-009-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-009-480w.jpg 480w, assets/img/day-1/day-1-009-960w.jpg 960w, assets/img/day-1/day-1-009-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1066,
+    "alt": "A selfie with fellow riders before rolling out"
+  },
+  {
+    "src": "assets/img/day-1/day-1-010-1600w.jpg",
+    "srcset": "assets/img/day-1/day-1-010-480w.jpg 480w, assets/img/day-1/day-1-010-960w.jpg 960w, assets/img/day-1/day-1-010-1600w.jpg 1600w",
+    "sizes": "(min-width: 64em) 47vw, 94vw",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Pausing with the bike at a roadside rest stop, skyline behind"
+  }
+]

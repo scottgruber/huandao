@@ -1,0 +1,127 @@
+<!-- GENERATED FILE — edit templates/index.html.jinja + data/overview.json, then rerun scripts/generate_pages.py -->
+{% from "_nav.html.jinja" import render_nav %}
+{% from "_units.html.jinja" import unit %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>環島 — Cycling Around Taiwan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <meta name="description" content="A personal journal about my 2023 round-the-island bike tour in Taiwan — 618 miles over 9 days.">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#00111f">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script>
+    try {
+      if (localStorage.getItem("huandao-units") === "metric") document.documentElement.classList.add("metric");
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1 class="huandao"><a href="index.html"><span lang="zh-Hant">環島</span> <span>Cycling Around Taiwan</span></a></h1>
+  </header>
+
+  {{ render_nav('home', day_numerals) }}
+
+  <main id="main">
+
+    <div class="day-title">
+      <div class="day-title__number">
+        <span class="day-title__label">Nine days, one island</span>
+      </div>
+      <h2 class="day-title__route">
+        <span lang="zh-Hant">台北</span> Taipei &rarr; <span lang="zh-Hant">台北</span> Taipei, clockwise around Taiwan
+      </h2>
+    </div>
+
+    <p>Huandao <span lang="zh-Hant">「環島」</span> is the Chinese word meaning &lsquo;around the Island&rsquo; <a href="story.html">Read the full story &rarr;</a></p>
+
+    <div class="stat-row overview-stats">
+      <dl class="stat-item">
+        <dt class="stat-label">Total distance</dt>
+        <dd class="stat-value">{{ unit(stats.distance_mi, 'mi', stats.distance_km, 'km') }}</dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Total elevation gain</dt>
+        <dd class="stat-value">{{ unit(total_gain_ft, 'ft', total_gain_m, 'm') }}</dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Avg speed</dt>
+        <dd class="stat-value">{{ unit(stats.avg_mph, 'mph', stats.avg_kph, 'kph') }}</dd>
+      </dl>
+      <dl class="stat-item">
+        <dt class="stat-label">Total time</dt>
+        <dd class="stat-value">{{ stats.time }}</dd>
+      </dl>
+      <button type="button" class="unit-toggle" id="unit-toggle" aria-pressed="false" aria-label="Toggle between imperial and metric units">
+        <span class="unit-toggle__option" data-unit="imperial">mi</span>
+        <span class="unit-toggle__option" data-unit="metric">km</span>
+      </button>
+    </div>
+
+    <div class="route-section route-section--single">
+      <figure class="map-card">
+        <div id="map" class="map-card__map" role="region" aria-label="Map of the full nine-day route around Taiwan"></div>
+        <figcaption class="map-card__caption">All nine days, start to finish.</figcaption>
+      </figure>
+    </div>
+
+    <div class="day-videos">
+      <video class="day-hero" controls preload="metadata" poster="assets/img/posters/overview.jpg">
+        <source src="assets/videos/Round-the-Island.mp4" type="video/mp4">
+      </video>
+      <video class="route-card-video" muted loop autoplay playsinline aria-hidden="true">
+        <source src="assets/videos/Round-Island.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="day-grid">
+      {% for d in days %}
+      <a class="day-card" href="day-{{ d.day }}.html">
+        <img class="day-card__board" src="assets/img/day-boards/day-{{ d.day }}-board.jpg" alt="Hand-written chalkboard listing Day {{ d.day }}'s route" loading="lazy">
+        <img class="day-card__yellow" src="assets/img/posters/day-{{ d.day }}-yellow.jpg" alt="Route and stats summary for Day {{ d.day }}" loading="lazy">
+        <div class="day-card__body">
+          <div class="day-card__number">
+            <span lang="zh-Hant">{{ day_numerals[d.day] }}</span>
+            <span>Day {{ d.day }}</span>
+          </div>
+          <div class="day-card__route">
+            <span lang="zh-Hant">{{ d.towns.start.city.zh }}</span> {{ d.towns.start.city.en }}
+            &rarr;
+            <span lang="zh-Hant">{{ d.towns.end.city.zh }}</span> {{ d.towns.end.city.en }}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+   
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    window.__days = {{ days_json|safe }};
+  </script>
+  <script src="js/map.js"></script>
+  <script src="js/units.js"></script>
+</body>
+
+</html>
