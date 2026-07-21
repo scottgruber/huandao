@@ -8,13 +8,13 @@
   "towns": {
     "start": {
       "full": {
-        "zh": "花蓮市",
-        "en": "Hualien City"
+        "zh": "礁溪鄉",
+        "en": "Jiaoxi Township"
       },
       "city": {
-        "zh": "花蓮",
-        "en": "Hualien",
-        "pinyin": "huālián"
+        "zh": "礁溪",
+        "en": "Jiaoxi",
+        "pinyin": "jiāoxī"
       }
     },
     "end": {
