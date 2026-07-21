@@ -266,7 +266,13 @@ def main():
     (BUILD_DIR / "story-zh.html").write_text(html)
     print("wrote story-zh.html (draft, unlinked)")
 
-    places = [d["towns"]["start"]["city"] for d in days]
+    places = []
+    seen = set()
+    for d in days:
+        for city in (d["towns"]["start"]["city"], d["towns"]["end"]["city"]):
+            if city["en"] not in seen:
+                seen.add(city["en"])
+                places.append(city)
     glossary_template = env.get_template("glossary.html.jinja")
     html = glossary_template.render(day_numerals=DAY_NUMERALS, places=places, vocabulary=VOCABULARY, sayings=CYCLIST_SAYINGS)
     (BUILD_DIR / "glossary.html").write_text(html)
