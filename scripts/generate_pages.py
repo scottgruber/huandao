@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Render templates/*.jinja + data/*.json into static day-N.html / index.html.
 
-Run after build_data.py (or after editing a template). Output is plain
-static HTML committed to the repo — no runtime templating on the deployed
-site.
+Run after build_data.py (or after editing a template). Output goes to
+build/ — a self-contained, directly-servable copy (HTML plus symlinks
+to css/, js/, assets/, and the favicon/icons) so `python3 -m http.server
+--directory build` previews exactly what gets deployed, at any subpath.
+build/ itself is gitignored and fully regeneratable from source.
 """
 import json
+import os
+import shutil
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -13,6 +17,30 @@ from jinja2 import Environment, FileSystemLoader
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 TEMPLATES_DIR = ROOT / "templates"
+BUILD_DIR = ROOT / "build"
+
+
+def ensure_build_symlinks():
+    """(Re)create build/'s symlinks back to the real, hand-edited/generated
+    assets at the repo root, so build/ never holds its own stale copies."""
+    BUILD_DIR.mkdir(exist_ok=True)
+    links = {
+        "css": "../css",
+        "js": "../js",
+        "assets": "../assets",
+        "favicon.ico": "../favicon.ico",
+        "icon.png": "../icon.png",
+        "icon.svg": "../icon.svg",
+    }
+    for name, target in links.items():
+        link = BUILD_DIR / name
+        if link.is_symlink() and os.readlink(link) == target:
+            continue
+        if link.is_symlink() or link.is_file():
+            link.unlink()
+        elif link.is_dir():
+            shutil.rmtree(link)
+        os.symlink(target, link)
 
 DAY_NUMERALS = {
     1: "一", 2: "二", 3: "三", 4: "四", 5: "五",
@@ -158,6 +186,8 @@ def load_gallery(n):
 
 
 def main():
+    ensure_build_symlinks()
+
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=False,
@@ -188,7 +218,7 @@ def main():
             "gallery": load_gallery(n),
         }
         html = day_template.render(**ctx)
-        (ROOT / f"day-{n}.html").write_text(html)
+        (BUILD_DIR / f"day-{n}.html").write_text(html)
         print(f"wrote day-{n}.html")
 
     overview_days = []
@@ -221,25 +251,25 @@ def main():
         "total_gain_m": total_gain_m,
     }
     html = index_template.render(**ctx)
-    (ROOT / "index.html").write_text(html)
+    (BUILD_DIR / "index.html").write_text(html)
     print("wrote index.html")
 
     story_template = env.get_template("story.html.jinja")
     html = story_template.render(day_numerals=DAY_NUMERALS)
-    (ROOT / "story.html").write_text(html)
+    (BUILD_DIR / "story.html").write_text(html)
     print("wrote story.html")
 
     # Draft Chinese translation — not yet linked from the nav or story.html
     # pending review, but still built so it can be checked at its own URL.
     story_zh_template = env.get_template("story-zh.html.jinja")
     html = story_zh_template.render(day_numerals=DAY_NUMERALS)
-    (ROOT / "story-zh.html").write_text(html)
+    (BUILD_DIR / "story-zh.html").write_text(html)
     print("wrote story-zh.html (draft, unlinked)")
 
     places = [d["towns"]["start"]["city"] for d in days]
     glossary_template = env.get_template("glossary.html.jinja")
     html = glossary_template.render(day_numerals=DAY_NUMERALS, places=places, vocabulary=VOCABULARY, sayings=CYCLIST_SAYINGS)
-    (ROOT / "glossary.html").write_text(html)
+    (BUILD_DIR / "glossary.html").write_text(html)
     print("wrote glossary.html")
 
 
