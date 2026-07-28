@@ -93,12 +93,15 @@ warning threshold, and video content doesn't benefit from git history the
 way text/code does. It's deployed by copying the files directly rather than
 through git.
 
-## Deploying to scottgruber.me/huandao
+## Deploying to scottgruber.me/bike-tours/taiwan-huandao/2023
 
 This repo is the source of truth (templates, scripts, data, and the raw
-`css`/`js`/`assets`). `scottgruber.me/huandao/` is a plain copy of `build/`'s
-output, published inside the `scottgruber.me` git repo, which is deployed by
-sshing into the server and running `git pull`.
+`css`/`js`/`assets`). `scottgruber.me/bike-tours/taiwan-huandao/2023/` is a
+plain copy of `build/`'s output, published inside the `scottgruber.me` git
+repo, which is deployed by sshing into the server and running `git pull`.
+(Previously this lived at `scottgruber.me/huandao/` — moved to match the
+`bike-tours/<trip>/<year>` convention `scottgruber.me` also uses for
+`bike-tours/pacific-coast/2026`.)
 
 **1. Regenerate the build:**
 
@@ -110,8 +113,8 @@ python3 scripts/generate_pages.py
 **2. Copy `build/`'s output (resolving the symlinks) into the scottgruber.me repo, skipping the big videos folder:**
 
 ```bash
-mkdir -p ~/Sites/scottgruber.me/huandao
-rsync -aL --exclude=videos build/ ~/Sites/scottgruber.me/huandao/
+mkdir -p ~/Sites/scottgruber.me/bike-tours/taiwan-huandao/2023
+rsync -aL --exclude=videos build/ ~/Sites/scottgruber.me/bike-tours/taiwan-huandao/2023/
 ```
 
 (`-L` follows the symlinks so `css`/`js`/`assets`/icons get copied as real
@@ -124,7 +127,7 @@ see step 4.)
 
 ```bash
 cd ~/Sites/scottgruber.me
-git add huandao .gitignore
+git add bike-tours/taiwan-huandao/2023 .gitignore
 git commit -m "Update huandao site"
 git push
 ```
@@ -137,7 +140,7 @@ cd <path-to-scottgruber.me>
 git pull
 exit
 
-scp -r ~/Sites/huandao/assets/videos <your-server>:<path-to-scottgruber.me>/huandao/assets/
+scp -r ~/Sites/huandao/assets/videos <your-server>:<path-to-scottgruber.me>/bike-tours/taiwan-huandao/2023/assets/
 ```
 
 Steps 2–4 only need repeating when something in `assets/` (photos, GPX,
